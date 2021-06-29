@@ -25,4 +25,23 @@ These routes are for the creation, retrieval, of client profiles.
 * `POST /session-requests`
 * `GET /session-requests/:id`
 
+## `/messages`
+
+These routes are for the messages. They are for creation as well as retrieval by user id, and potentially edit and delete as well. 
+
+* `POST /messages`
+* `GET /messages/:cuddler_id/client_id`
+* `PUT /messages/:id`
+* `DELETE /messages/:id`
+- unsure about editing or deleting them. 
+
 # Bonus Features 
+
+## `/notes`
+
+These routes are for the messages. They are for creation as well as retrieval by user id, and potentially edit and delete as well. 
+
+* `POST /notes`
+* `GET /notes/:cuddler_id/:client_id`
+* `PUT /notes/:id`
+* `DELETE /notes/:id`
