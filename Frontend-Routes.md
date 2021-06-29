@@ -1,46 +1,61 @@
-# User-facing routes
+## `/`
 
-## `/users/register`
+This is the main page of the site with information about what the site is and the ability to search for Cuddlers in your area. 
+
+* `GET /`
+
+## `/register`
 
 This page displays a register form.
 
-* `GET /users/register`
-* `POST /users/register`
+* `GET /register`
+* `POST /register`
 
-## `/`
+## `/login`
 
-This page gives the option to log in at the top right and displays five movies for each genre and a grouping for highly rated. There will be a navigation bar with login/signup or logout buttons. Each movie will have stars to create/edit a review and the ability to see the number of reviews and average rating of each movie. 
+This page displays a login form.
 
-* `GET /`
+* `GET /login`
 * `POST /login`
 
-## `/movie`
 
-This page shows the information for each movie and the reviews will be underneath. 
+## `/cuddlers/:id`
 
-* `GET /movie/:id`
+This page shows the profile and relevant information for each cuddler. 
 
-## `/profile`
+* `GET /cuddlers/:id`
 
-This is the users profile page and will show that user's collections and reviews. User's will have the option to delete their profile. 
+## `/session-requests`
+
+This page displays a session request form.
+
+* `GET /session-request`
+* `POST /session-request`
+
+## `/dashboard`
+
+This is the users personal dashboard page. All users will have access to their own personal information and the ability to change it. If it is a client it will show the session requests they have sent and their statuses. If it is a Cuddler it will show session requests that were sent to them
 
 * `GET /profile/:id`
 * `DELETE /profile/:id`
+* `GET /session-requests/:client_id`
+* `GET /session-requests/:cuddler_id`
 
-## `/review`
+## `/messages`
 
-This page displays a form with which a logged in user can craft/edit/delete a Review, as well as a navigation bar with login/signup or logout buttons.
+This page displays all of the users messages. 
 
-* `GET /review`
+* `GET /messages `
 * `POST /review`
 * `PUT /review/:id`
 * `DELETE /review/:id`
 
-## `/collection`
+## `/notes`
 
 This page displays a form with which a logged in user can craft/edit/delete a Collection, as well as a navigation bar with login/signup or logout buttons.
 
-* `GET /collection`
-* `POST /collection`
+* `POST /notes`
+* `GET /notes`
+* `GET /notes/:cuddler_id/:client_id`
 * `PUT /collection/:id`
 * `DELETE /collection/:id`
