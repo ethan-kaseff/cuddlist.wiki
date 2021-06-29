@@ -1,4 +1,4 @@
-# Two Minimum Basic Features
+# Basic Features
 
 ## Cuddlist Profiles 
 * Users can sign up as Professional Cuddlers and create their own profile. They will have full CRUD abilities to Create, Read, Update and Delete their profiles. 
