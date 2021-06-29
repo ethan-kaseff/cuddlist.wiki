@@ -63,8 +63,6 @@
 
 ***
 
-# Maybe 
-
 ## `Messages`
 
 | column name   | data type | details               |
@@ -77,6 +75,8 @@
 
 * `client_id` references `Clients` table
 * `cuddler_id` references `Cuddlers` table
+
+# Bonus 
 
 ## `Notes`
 
