@@ -21,4 +21,6 @@
 ### Basic 
 * Cuddlers will be able to add notes to their clients and see them inline with messages etc... 
 ### Mid-level
-* Cuddlers can flag a client to be reached out to with potentially a date to do so. That will be viewable on the client page and/or the cuddler dashboard. 
+* Cuddlers can flag a client to be reached out to with potentially a date to do so. That will be viewable on the client page and/or the cuddler dashboard.
+### High-level
+* Booked Sessions get added to the messages/notes timeline 
