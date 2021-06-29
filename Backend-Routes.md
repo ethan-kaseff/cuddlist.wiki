@@ -20,17 +20,20 @@ These routes are for the creation, retrieval, editing and deleting of client pro
 
 ## `/session-requests`
 
-These routes are for the creation, retrieval, of client profiles. 
+These routes are for the creation, retrieval, of session requests. 
 
 * `POST /session-requests`
-* `GET /session-requests/:id`
+* `GET /session-requests/:client_id`
+* `GET /session-requests/:cuddler_id`
 
 ## `/messages`
 
 These routes are for the messages. They are for creation as well as retrieval by user id, and potentially edit and delete as well. 
 
 * `POST /messages`
-* `GET /messages/:cuddler_id/client_id`
+* `GET /messages/:cuddler_id/:client_id`
+* `GET /messages/:client_id`
+* `GET /messages/:cuddler_id`
 * `PUT /messages/:id`
 * `DELETE /messages/:id`
 - unsure about editing or deleting them. 
