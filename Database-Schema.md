@@ -91,28 +91,16 @@
 * `client_id` references `Clients` table
 * `cuddler_id` references `Cuddlers` table
 
-## `Bookings`
+## `Sessions`
 
 | column name   | data type | details               |
 |---------------|-----------|-----------------------|
 | id            | integer   | not null, primary key |
 | client_id     | integer   | not null, foreign key |
 | cuddler_id    | integer   | not null, foreign key |
+| total_cost    | integer   | not null              |
 | start_date    | datetime  | not null              |
 | end_date      | datetime  | not null              |
 
 * `client_id` references `Clients` table
 * `cuddler_id` references `Cuddlers` table
-
-## `Reviews`
-
-| column name   | data type | details               |
-|---------------|-----------|-----------------------|
-| id            | integer   | not null, primary key |
-| content       | string    | not null              |
-| user_id       | integer   | not null, foreign key |
-| rating        | integer   | not null              |
-| plane_id      | integer   | not null, foreign key |
-
-* `user_id` references `Users` table
-* `plane_id` references `Planes` table
