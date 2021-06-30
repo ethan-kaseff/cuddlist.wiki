@@ -1,53 +1,49 @@
 # **Database Schema**
 
-## `Users`
+## `users`
 
 | column name      | data type       | details                   |
 |------------------|-----------------|---------------------------|
 | id               | integer         | not null, primary key     |
-| username         | string          | not null                  |
 | email            | string          | not null, unique          |
 | hashed_password  | string.binary   | not null                  |
+| first_name       | string          | not null                  |
+| last_name        | string          | not null                  |
+| pronouns         | string          |                           |
 
-## `Cuddlers`
+## `cuddlers`
 
 | column name      | data type       | details                   |
 |------------------|-----------------|---------------------------|
 | id               | integer         | not null, primary key     |
-| first_name       | string          | not null                  |
-| last_name        | string          | not null                  |
-| pronouns         | string          | not null                  |
-| location         | string          | not null                  |
 | session_price    | integer         | not null                  |
 | travel_price     | integer         | not null                  |
 | about_me         | text            | not null                  |
 | session_info     | text            | not null                  |
+| location         | string          | not null                  |
 | user_id          | text            | not null                  |
 
-* `user_id` references `Users` table
+* `user_id` references `users` table
 
-## `Clients`
+## `clients`
 
 | column name      | data type       | details                   |
 |------------------|-----------------|---------------------------|
 | id               | integer         | not null, primary key     |
-| first_name       | string          | not null                  |
-| last_name        | string          | not null                  |
-| pronouns         | string          | not null                  |
 | phone_number     | integer         |                           |
-| location         | string          | not null                  |
 | user_id          | text            | not null                  |
 
-* `user_id` references `Users` table
+* `user_id` references `users` table
 
-## `Session Requests`
+## `session_requests`
 
 | column name      | data type       | details                   |
 |------------------|-----------------|---------------------------|
 | id               | integer         | not null, primary key     |
 | client_id        | integer         | not null                  |
 | cuddler_id       | integer         | not null                  |
-| session_date     | datetime        | not null                  |
+| form             | json            | not null                  |
+| session_date     | string          | not null                  |
 | session_length   | integer         | not null                  |
 | location         | string          | not null                  |
 | get_out_of_sesh  | text            | not null                  |
@@ -55,30 +51,39 @@
 | questions        | text            | not null                  |
 | code_of_conduct  | boolean         | not null                  |
 | hear_about_us    | string          | not null                  |
-| viewed           | text            | not null                  |
-| reached_out      | string          | not null                  |
 
-* `client` references `Clients` table
-* `cuddler_id` references `Cuddlers` table
+
+* `client_id` references `clients` table
+* `cuddler_id` references `cuddlers` table
 
 ***
 
-## `Messages`
+## `chat_room`
 
 | column name   | data type | details               |
 |---------------|-----------|-----------------------|
 | id            | integer   | not null, primary key |
 | client_id     | integer   | not null, foreign key |
 | cuddler_id    | integer   | not null, foreign key |
-| content       | text      | not null              |
-| time.         | datetime  | not null              |
 
-* `client_id` references `Clients` table
-* `cuddler_id` references `Cuddlers` table
+* `client_id` references `clients` table
+* `cuddler_id` references `cuddlers` table
+
+## `messages`
+
+| column name   | data type | details               |
+|---------------|-----------|-----------------------|
+| id            | integer   | not null, primary key |
+| sender_id     | integer   | not null, foreign key |
+| chat_room_id  | integer   | not null, foreign key |
+| content       | text      | not null              |
+| time          | string    | not null              |
+
+* `sender_id` references `users` table
 
 # Bonus 
 
-## `Notes`
+## `notes`
 
 | column name   | data type | details               |
 |---------------|-----------|-----------------------|
@@ -86,12 +91,12 @@
 | client_id     | integer   | not null, foreign key |
 | cuddler_id    | integer   | not null, foreign key |
 | content       | text      | not null              |
-| time.         | datetime  | not null              |
+| time          | string    | not null              |
 
-* `client_id` references `Clients` table
-* `cuddler_id` references `Cuddlers` table
+* `client_id` references `clients` table
+* `cuddler_id` references `cuddlers` table
 
-## `Sessions`
+## `sessions`
 
 | column name   | data type | details               |
 |---------------|-----------|-----------------------|
@@ -100,7 +105,6 @@
 | cuddler_id    | integer   | not null, foreign key |
 | total_cost    | integer   | not null              |
 | start_date    | datetime  | not null              |
-| end_date      | datetime  | not null              |
 
-* `client_id` references `Clients` table
-* `cuddler_id` references `Cuddlers` table
+* `client_id` references `clients` table
+* `cuddler_id` references `cuddlers` table
